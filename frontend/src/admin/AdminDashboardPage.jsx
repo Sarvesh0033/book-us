@@ -306,10 +306,15 @@ export default function AdminDashboardPage() {
                     <div className={s.withdrawalAccountInfo}>
                       <Building2 className={s.withdrawalAccountIcon} />
                       <span>
-                        {snap.accountHolderName || "N/A"} ·{" "}
-                        {snap.bankName ||
-                          (snap.upiId ? `UPI: ${snap.upiId}` : "Bank")}{" "}
-                        {snap.accountLast4 ? `•••• ${snap.accountLast4}` : ""}
+                        {[
+                          snap.accountHolderName || "N/A",
+                          snap.bankName,
+                          snap.accountLast4 ? `•••• ${snap.accountLast4}` : "",
+                          snap.ifsc ? `IFSC: ${snap.ifsc}` : "",
+                          snap.upiId ? `UPI: ${snap.upiId}` : "",
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
                       </span>
                     </div>
 
